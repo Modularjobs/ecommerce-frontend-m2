@@ -1,20 +1,49 @@
-# Ecommerce Frontend MVP
+# Ecommerce Frontend M2
 
-Proyecto de una tienda online básica desarrollada con HTML5, Bootstrap y JavaScript.
+Este proyecto corresponde al desarrollo de un **MVP de tienda online** utilizando tecnologías de frontend.
 
-## Características
+## Tecnologías utilizadas
 
-- Página Home con productos
-- Página detalle de producto
-- Contador de carrito en navbar
-- Diseño responsive
+* HTML5 semántico
+* Bootstrap 5
+* JavaScript
+* LocalStorage
+* Git y GitHub
 
-## Tecnologías
+## Funcionalidades
 
-- HTML5
-- Bootstrap
-- JavaScript
+* Página de inicio con grilla de productos.
+* Página de detalle de producto.
+* Carrito de compras simulado.
+* Contador de productos en la barra de navegación.
+* Agregar y eliminar productos del carrito.
+* Vaciar carrito.
+* Cálculo automático del total de compra.
+* Diseño responsivo (mobile-first).
 
-## Repositorio
+## Estructura del proyecto
 
-Subido a GitHub.
+```
+ecommerce-frontend-m2
+│
+├── index.html
+├── carrito.html
+├── producto.html
+├── producto2.html
+├── producto3.html
+├── css/
+│   └── estilos.css
+├── js/
+│   └── script.js
+└── README.md
+```
+
+## Repositorio en GitHub
+
+Repositorio público del proyecto:
+
+https://github.com/Modularjobs/ecommerce-frontend-m2.git
+
+## Autor
+
+Proyecto desarrollado como actividad académica del módulo **Fundamentos de Desarrollo Frontend**.

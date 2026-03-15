@@ -1,0 +1,132 @@
+/* ===== ESTILO GENERAL ===== */
+
+body{
+background:#f2f4f7;
+font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+color:#333;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar{
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand{
+font-size:24px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+/* ===== CONTADOR CARRITO ===== */
+
+.badge{
+font-size:14px;
+padding:6px 8px;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+
+main{
+min-height:70vh;
+}
+
+/* ===== PRODUCTOS ===== */
+
+.card{
+border:none;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+transition:all 0.3s ease;
+background:white;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== IMAGENES ===== */
+
+.card img{
+height:200px;
+object-fit:cover;
+}
+
+/* ===== TITULO PRODUCTO ===== */
+
+.card-title{
+font-size:18px;
+font-weight:600;
+}
+
+/* ===== PRECIO ===== */
+
+.card p{
+font-size:17px;
+font-weight:bold;
+color:#1e88e5;
+}
+
+/* ===== BOTONES ===== */
+
+.btn-primary{
+background:#1e88e5;
+border:none;
+transition:0.2s;
+}
+
+.btn-primary:hover{
+background:#1565c0;
+}
+
+.btn-success{
+background:#43a047;
+border:none;
+}
+
+.btn-success:hover{
+background:#2e7d32;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+margin-top:40px;
+font-size:14px;
+letter-spacing:1px;
+}
+
+/* ===== DETALLE PRODUCTO ===== */
+
+.producto-detalle img{
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width:768px){
+
+.card img{
+height:180px;
+}
+
+}
+
+@media (max-width:420px){
+
+.navbar-brand{
+font-size:18px;
+}
+
+.card img{
+height:160px;
+}
+
+.card{
+margin-bottom:20px;
+}
+
+}

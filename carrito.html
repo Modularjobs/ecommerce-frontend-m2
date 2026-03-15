@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Carrito | BookStore</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">BookStore</a>
+
+<div class="collapse navbar-collapse">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Inicio</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="carrito.html">
+Carrito <span id="contador" class="badge bg-danger">0</span>
+</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+</header>
+
+<!-- CONTENIDO -->
+<main class="container mt-4">
+
+<h2>Carrito de Compras</h2>
+
+<div id="lista-carrito"></div>
+
+<hr>
+
+<h3>Total: $<span id="total">0</span></h3>
+
+<button id="vaciar" class="btn btn-danger mt-3">
+Vaciar carrito
+</button>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3 mt-5">
+<p>Tienda de libros BookStore</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+const lista = document.getElementById("lista-carrito")
+const totalElemento = document.getElementById("total")
+const contador = document.getElementById("contador")
+const botonVaciar = document.getElementById("vaciar")
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || []
+
+function actualizarContador(){
+contador.textContent = carrito.length
+}
+
+function mostrarCarrito(){
+
+lista.innerHTML = ""
+
+let total = 0
+
+if(carrito.length === 0){
+
+lista.innerHTML = "<p>El carrito está vacío</p>"
+totalElemento.textContent = 0
+actualizarContador()
+
+return
+}
+
+carrito.forEach((producto, index) => {
+
+const div = document.createElement("div")
+
+div.classList.add("card","p-3","mb-3")
+
+div.innerHTML = `
+<h5>${producto.nombre}</h5>
+<p>Precio: $${producto.precio}</p>
+<button class="btn btn-warning" onclick="eliminarProducto(${index})">
+Eliminar
+</button>
+`
+
+lista.appendChild(div)
+
+total += Number(producto.precio.replace(".", ""))
+
+})
+
+totalElemento.textContent = total.toLocaleString("es-CL")
+
+actualizarContador()
+
+}
+
+function eliminarProducto(index){
+
+carrito.splice(index,1)
+
+localStorage.setItem("carrito", JSON.stringify(carrito))
+
+mostrarCarrito()
+
+}
+
+botonVaciar.addEventListener("click", () => {
+
+localStorage.removeItem("carrito")
+
+carrito = []
+
+mostrarCarrito()
+
+})
+
+mostrarCarrito()
+
+</script>
+
+</body>
+</html>
